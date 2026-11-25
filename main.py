@@ -15,6 +15,8 @@ newline, so the judged text is exactly this line.
 import os
 
 LINE = "fix: at 4am I finally read my own diff and discovered the saboteur had my exact commit history."
+GATE_MIN = 1
+GATE_MAX = 200
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = "/output/entry.txt"
 
@@ -27,7 +29,7 @@ def validate_line(line: str) -> None:
         raise ValueError("line must not be padded with whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("line must be a single line (no line breaks)")
-    if not 1 <= len(line) <= 200:
+    if not GATE_MIN <= len(line) <= GATE_MAX:
         raise ValueError("line must be 1-200 characters long")
     line.encode("utf-8")
 
